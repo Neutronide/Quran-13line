@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-page: #fefefe;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-quran: #1a1a1a;
+  --border: #e0e0e0;
+  --accent: #1a3a2a;
+  --accent-light: #2d6349;
+  --gold: #c9a84c;
+  --gold-light: #e8c87a;
+  --shadow: rgba(0,0,0,0.1);
+}
+
+[data-theme="sepia"] {
+  --bg-primary: #f4ede4;
+  --bg-secondary: #ede3d8;
+  --bg-page: #f7f0e6;
+  --text-primary: #3d2b1f;
+  --text-secondary: #7a5c48;
+  --text-quran: #3d2b1f;
+  --border: #d4b896;
+  --accent: #7a5c48;
+  --accent-light: #9a7460;
+  --gold: #b8861c;
+  --shadow: rgba(61,43,31,0.15);
+}
+
+[data-theme="night"] {
+  --bg-primary: #0a0e0c;
+  --bg-secondary: #111815;
+  --bg-page: #0d1410;
+  --text-primary: #d4d4d4;
+  --text-secondary: #888888;
+  --text-quran: #d0c9b8;
+  --border: #2a3530;
+  --accent: #2d6349;
+  --accent-light: #3d8060;
+  --gold: #c9a84c;
+  --gold-light: #d4b560;
+  --shadow: rgba(0,0,0,0.4);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+  font-family: system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.font-quran {
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  direction: rtl;
+  unicode-bidi: bidi-override;
+  line-height: 2.2;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dyslexia-spacing .font-quran {
+  letter-spacing: 0.1em;
+  line-height: 2.8;
+  word-spacing: 0.15em;
+}
+
+.mushaf-page {
+  background-color: var(--bg-page);
+  color: var(--text-quran);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 20px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.mushaf-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.tajweed-ghunnah { color: #008000; }
+.tajweed-ikhfa { color: #9400D3; }
+.tajweed-idghaam { color: #0000FF; }
+.tajweed-qalqalah { color: #FF6600; }
+.tajweed-madd { color: #00BFFF; }
+.tajweed-silent { color: #A0522D; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.ayah-highlight {
+  background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.1));
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px rgba(201,168,76,0.4);
+  animation: glow-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(201,168,76,0.4); }
+  50% { box-shadow: 0 0 0 4px rgba(201,168,76,0.7); }
+}
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+
+.bg-primary { background-color: var(--bg-primary) !important; }
+.bg-secondary { background-color: var(--bg-secondary) !important; }
+.bg-page { background-color: var(--bg-page) !important; }
+.text-main { color: var(--text-primary) !important; }
+.text-sub { color: var(--text-secondary) !important; }
+.text-quran-color { color: var(--text-quran) !important; }
+.border-theme { border-color: var(--border) !important; }
+.bg-accent { background-color: var(--accent) !important; }
+.text-gold { color: var(--gold) !important; }
+.border-gold { border-color: var(--gold) !important; }
